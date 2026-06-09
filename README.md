@@ -2,7 +2,7 @@
 
 # gform-stats-admin-frontend-ui-tests
 
-<SERVICE_NAME> UI journey tests.
+gForm Stats UI journey tests.
 
 ## Pre-requisites
 
@@ -11,13 +11,13 @@
 Start Mongo Docker container as follows:
 
 ```bash
-docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:6.0
+docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:7.0
 ```
 
-Start `<SERVICE_MANAGER_PROFILE>` services as follows:
+Start `GFORM_STATS_ALL` services as follows:
 
 ```bash
-sm2 --start <SERVICE_MANAGER_PROFILE>
+sm2 --start GFORM_STATS_ALL
 ```
 
 ## Tests
@@ -25,10 +25,14 @@ sm2 --start <SERVICE_MANAGER_PROFILE>
 Run tests as follows:
 
 * Argument `<browser>` must be `chrome`, `edge`, or `firefox`.
-* Argument `<environment>` must be `local`, `dev`, `qa` or `staging`.
+* Argument `<environment>` must be `local`, `qa` or `staging`.
+* Argument `HEADLESS` must be `true` or `false`.
 
+See scripts:
 ```bash
-sbt clean -Dbrowser="<browser>" -Denvironment="<environment>" test testReport
+./run_local.sh
+#or
+./run_qa.sh
 ```
 
 ## Scalafmt
