@@ -16,12 +16,10 @@
 
 package uk.gov.hmrc.ui.specs
 
-import uk.gov.hmrc.ui.pages.{ AuthStubPage, UnauthorisedPage }
-import uk.gov.hmrc.ui.utils.{ AllTests, Configuration }
+import uk.gov.hmrc.ui.pages.{AuthStubPage, UnauthorisedPage}
+import uk.gov.hmrc.ui.utils.{AllTests, Configuration}
 
 class UnauthorisedSpec extends BaseSpec {
-
-  private val formsUrl = s"${Configuration.adminFrontendBaseUrl}/forms"
 
   Feature("Unauthorised access") {
 
@@ -31,13 +29,13 @@ class UnauthorisedSpec extends BaseSpec {
     ) {
       Given("the user signs in via the auth stub without the gform-stats-admin-frontend permission")
       AuthStubPage.signIn(
-        principal     = "no-perm-user",
-        redirectUrl   = formsUrl,
+        principal = "no-perm-user",
+        redirectUrl = Configuration.internalAuthCallbackUrl,
         withPermission = false
       )
 
       Then("the user is shown the unauthorised page")
-      UnauthorisedPage.pageHeading should be("Sorry, there is a problem with the service")
+      UnauthorisedPage.pageHeading should be("You can't access this service with this account")
     }
   }
 }

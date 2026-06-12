@@ -35,4 +35,20 @@ object AuthStubPage extends BasePage {
 
     click(By.cssSelector("[name='fake-sign-in-btn']"))
   }
+
+  /** Fill in and submit the auth stub form when already on the page (redirectUrl is pre-filled from the continue
+    * param).
+    */
+  def fillAndSubmit(principal: String, withPermission: Boolean = true): Unit = {
+    sendKeys(By.id("principal"), principal)
+    sendKeys(By.id("redirectUrl"), Configuration.internalAuthCallbackUrl)
+
+    if (withPermission) {
+      sendKeys(By.id("permissions_0_resourceTypes"), "gform-stats-admin-frontend")
+      sendKeys(By.id("permissions_0_resourceLocations"), "*")
+      sendKeys(By.id("permissions_0_actions"), "*")
+    }
+
+    click(By.cssSelector("[name='fake-sign-in-btn']"))
+  }
 }

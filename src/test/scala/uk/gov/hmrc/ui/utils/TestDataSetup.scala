@@ -17,7 +17,7 @@
 package uk.gov.hmrc.ui.utils
 
 import java.net.URI
-import java.net.http.{ HttpClient, HttpRequest, HttpResponse }
+import java.net.http.{HttpClient, HttpRequest, HttpResponse}
 import java.net.http.HttpRequest.BodyPublishers
 import java.net.http.HttpResponse.BodyHandlers
 import java.util.UUID
@@ -39,26 +39,26 @@ object TestDataSetup {
     val client = HttpClient.newHttpClient()
 
     val formA = SeededForm(
-      formTemplateId           = s"ui-test-form-a-$suffix",
-      formTemplateName         = s"UI Test Form A $suffix",
-      createdCount             = 3,
-      inProgressCount          = 0,
+      formTemplateId = s"ui-test-form-a-$suffix",
+      formTemplateName = s"UI Test Form A $suffix",
+      createdCount = 3,
+      inProgressCount = 0,
       submissionsByDestination = Map("DMS" -> 2)
     )
 
     val formB = SeededForm(
-      formTemplateId           = s"ui-test-form-b-$suffix",
-      formTemplateName         = s"UI Test Form B $suffix",
-      createdCount             = 5,
-      inProgressCount          = 2,
+      formTemplateId = s"ui-test-form-b-$suffix",
+      formTemplateName = s"UI Test Form B $suffix",
+      createdCount = 5,
+      inProgressCount = 2,
       submissionsByDestination = Map("HMRC email" -> 3)
     )
 
     val formC = SeededForm(
-      formTemplateId           = s"ui-test-form-c-$suffix",
-      formTemplateName         = s"UI Test Form C $suffix",
-      createdCount             = 2,
-      inProgressCount          = 2,
+      formTemplateId = s"ui-test-form-c-$suffix",
+      formTemplateName = s"UI Test Form C $suffix",
+      createdCount = 2,
+      inProgressCount = 2,
       submissionsByDestination = Map.empty
     )
 
@@ -86,8 +86,8 @@ object TestDataSetup {
   }
 
   private def postEvent(client: HttpClient, body: String): Unit = {
-    val url     = s"${Configuration.gformStatsBaseUrl}/events"
-    val request = HttpRequest
+    val url                            = s"${Configuration.gformStatsBaseUrl}/events"
+    val request                        = HttpRequest
       .newBuilder()
       .uri(URI.create(url))
       .header("Content-Type", "application/json")

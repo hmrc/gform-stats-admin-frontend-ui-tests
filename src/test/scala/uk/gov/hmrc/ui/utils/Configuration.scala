@@ -35,8 +35,10 @@ object Configuration {
       s"$host$route"
   }
 
-  val adminFrontendBaseUrl: String = serviceUrl("gform-stats-admin-frontend")
-  val gformStatsBaseUrl: String    = serviceUrl("gform-stats")
-  val authStubUrl: String          = serviceUrl("internal-auth") + "/sign-in"
+  val adminFrontendBaseUrl: String    = serviceUrl("gform-stats-admin-frontend")
+  val gformStatsBaseUrl: String       = serviceUrl("gform-stats")
+  val authStubUrl: String             = serviceUrl("internal-auth") + "/sign-in"
+  val strideIdpStubUrl: String        = serviceUrl("stride-idp-stub")
+  val internalAuthCallbackUrl: String = adminFrontendBaseUrl + "/auth/callback/internal-auth"
 
 }

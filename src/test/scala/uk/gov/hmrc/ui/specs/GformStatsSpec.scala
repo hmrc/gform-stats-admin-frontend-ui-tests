@@ -17,15 +17,14 @@
 package uk.gov.hmrc.ui.specs
 
 import org.scalatest.BeforeAndAfterAll
-import uk.gov.hmrc.ui.pages.{ AuthStubPage, FormStatsPage, FormTemplatesPage }
-import uk.gov.hmrc.ui.utils.{ AllTests, Configuration, SeededForm, TestDataSetup }
+import uk.gov.hmrc.selenium.webdriver.Driver
+import uk.gov.hmrc.ui.pages.{AuthStubPage, FormStatsPage, FormTemplatesPage}
+import uk.gov.hmrc.ui.utils.{AllTests, Configuration, SeededForm, TestDataSetup}
 import java.util.UUID
 
 class GformStatsSpec extends BaseSpec with BeforeAndAfterAll {
 
   private var seededForms: Seq[SeededForm] = Seq.empty
-
-  private val formsUrl = s"${Configuration.adminFrontendBaseUrl}/forms"
 
   override def beforeAll(): Unit =
     seededForms = TestDataSetup.seedForms()
@@ -34,7 +33,7 @@ class GformStatsSpec extends BaseSpec with BeforeAndAfterAll {
 
     Scenario("The page heading and filter are displayed", AllTests) {
       Given("a user signs in with the service permission and is redirected to the forms page")
-      AuthStubPage.signIn(principal = "test-user", redirectUrl = formsUrl)
+      AuthStubPage.signIn(principal = "test-user", redirectUrl = Configuration.internalAuthCallbackUrl)
 
       Then("the page heading is 'Form Templates'")
       FormTemplatesPage.pageHeading should be("Form Templates")
@@ -45,7 +44,7 @@ class GformStatsSpec extends BaseSpec with BeforeAndAfterAll {
 
     Scenario("All seeded form templates appear in the table", AllTests) {
       Given("a user signs in with the service permission and is redirected to the forms page")
-      AuthStubPage.signIn(principal = "test-user", redirectUrl = formsUrl)
+      AuthStubPage.signIn(principal = "test-user", redirectUrl = Configuration.internalAuthCallbackUrl)
 
       Then("all three seeded template IDs are listed in the table")
       val ids = FormTemplatesPage.templateIds
@@ -67,7 +66,7 @@ class GformStatsSpec extends BaseSpec with BeforeAndAfterAll {
       val formA = seededForms.head
 
       Given(s"a user signs in and navigates to the forms list")
-      AuthStubPage.signIn(principal = "test-user", redirectUrl = formsUrl)
+      AuthStubPage.signIn(principal = "test-user", redirectUrl = Configuration.internalAuthCallbackUrl)
 
       When(s"the user clicks the link for '${formA.formTemplateId}'")
       FormTemplatesPage.clickTemplate(formA.formTemplateId)
@@ -102,7 +101,8 @@ class GformStatsSpec extends BaseSpec with BeforeAndAfterAll {
       val nonExistentUrl = s"${Configuration.adminFrontendBaseUrl}/stats/$nonExistentId"
 
       Given(s"a user signs in and is redirected to a stats page for a template that has no data")
-      AuthStubPage.signIn(principal = "test-user", redirectUrl = nonExistentUrl)
+      AuthStubPage.signIn(principal = "test-user", redirectUrl = Configuration.internalAuthCallbackUrl)
+      Driver.instance.get(nonExistentUrl)
 
       Then("the stats summary list is not present")
       FormStatsPage.statsContentMissing should be(true)
