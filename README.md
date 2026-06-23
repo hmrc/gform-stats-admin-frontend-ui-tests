@@ -1,8 +1,6 @@
-**This is the template README. Please update this with project specific content.**
-
 # gform-stats-admin-frontend-ui-tests
 
-<SERVICE_NAME> UI journey tests.
+gForm Stats UI journey tests.
 
 ## Pre-requisites
 
@@ -11,24 +9,38 @@
 Start Mongo Docker container as follows:
 
 ```bash
-docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:6.0
+docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:7.0
 ```
 
-Start `<SERVICE_MANAGER_PROFILE>` services as follows:
+> **Note:** A service manager (`sm2`) profile `GFORM_STATS_ALL` does not yet exist. Start the required services individually:
 
-```bash
-sm2 --start <SERVICE_MANAGER_PROFILE>
-```
+| Service | Port | sm2 profile name |
+|---------|------|-----------------|
+| `gform-stats` | 8857 | `GFORM_STATS` |
+| `gform-stats-admin-frontend` | 9610 | `GFORM_STATS_ADMIN_FRONTEND` |
+| `auth` | 8500 | `AUTH` |
+| `internal-auth` | 8470 | `INTERNAL_AUTH` |
+| `stride-auth` | — | `STRIDE_AUTH` |
+| `stride-auth-frontend` | 9041 | `STRIDE_AUTH_FRONTEND` |
+| `stride-idp-stub` | 9043 | `STRIDE_IDP_STUB` |
+
+### Stride role
+
+The Stride tests enter the role **`gform-stats-user`** in the stride-idp-stub login form. This must match the value configured in `stride.roles.user` in `gform-stats-admin-frontend`'s `application.conf`.
 
 ## Tests
 
 Run tests as follows:
 
 * Argument `<browser>` must be `chrome`, `edge`, or `firefox`.
-* Argument `<environment>` must be `local`, `dev`, `qa` or `staging`.
+* Argument `<environment>` must be `local`, `qa` or `staging`.
+* Argument `HEADLESS` must be `true` or `false`.
 
+See scripts:
 ```bash
-sbt clean -Dbrowser="<browser>" -Denvironment="<environment>" test testReport
+./run_local.sh
+#or
+./run_qa.sh
 ```
 
 ## Scalafmt
