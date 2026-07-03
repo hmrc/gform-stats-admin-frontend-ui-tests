@@ -29,12 +29,11 @@ object StrideStubPage extends BasePage {
     surname: String = "User",
     pid: String = "test-pid",
     role: String = "gform-stats-user"
-  ): Unit = {
+  ): Unit =
     get(Configuration.strideIdpStubUrl + "/auth-request")
 
     // Wait for the page to load - the stub renders after SAML processing
     // Instead navigate via the auth flow: get the service, which redirects through stride
-  }
 
   /** Signs in via Stride by going through the full auth redirect flow.
     *
