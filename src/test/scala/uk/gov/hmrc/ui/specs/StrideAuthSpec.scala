@@ -18,8 +18,8 @@ package uk.gov.hmrc.ui.specs
 
 import org.scalatest.BeforeAndAfterAll
 import uk.gov.hmrc.selenium.webdriver.Driver
-import uk.gov.hmrc.ui.pages.{ AuthChoicePage, AuthStubPage, FormTemplatesPage, StrideStubPage, UnauthorisedPage }
-import uk.gov.hmrc.ui.utils.{ AllTests, Configuration, SeededForm, TestDataSetup }
+import uk.gov.hmrc.ui.pages.{AuthChoicePage, AuthStubPage, FormTemplatesPage, StrideStubPage, UnauthorisedPage}
+import uk.gov.hmrc.ui.utils.{AllTests, Configuration, SeededForm, TestDataSetup}
 
 class StrideAuthSpec extends BaseSpec with BeforeAndAfterAll {
 
@@ -48,9 +48,9 @@ class StrideAuthSpec extends BaseSpec with BeforeAndAfterAll {
       When("the user fills in the login form with the correct role")
       StrideStubPage.fillAndSubmit(
         givenName = "Test",
-        surname   = "User",
-        pid       = "test-pid",
-        role      = "gform-stats-user"
+        surname = "User",
+        pid = "test-pid",
+        role = "gform-stats-user"
       )
 
       Then("the user is redirected to the Form Templates page")
@@ -73,9 +73,9 @@ class StrideAuthSpec extends BaseSpec with BeforeAndAfterAll {
       When("the user fills in the login form with an unrecognised role")
       StrideStubPage.fillAndSubmit(
         givenName = "Test",
-        surname   = "User",
-        pid       = "test-pid",
-        role      = "wrong-role"
+        surname = "User",
+        pid = "test-pid",
+        role = "wrong-role"
       )
 
       Then("the user sees the unauthorised page")
