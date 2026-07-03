@@ -12,15 +12,15 @@ Start Mongo Docker container as follows:
 docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:7.0
 ```
 
-> **Note:** A service manager (`sm2`) profile `GFORM_STATS_ALL` does not yet exist. Start the required services individually:
+> **Note:** A service manager (`sm2`) profile `GFORM_STATS_ALL` is available or start the required services individually:
 
 | Service | Port | sm2 profile name |
-|---------|------|-----------------|
-| `gform-stats` | 8857 | `GFORM_STATS` |
-| `gform-stats-admin-frontend` | 9610 | `GFORM_STATS_ADMIN_FRONTEND` |
+|---------|-----|-----------------|
+| `gform-stats` | 2323 | `GFORM_STATS` |
+| `gform-stats-admin-frontend` | 2324 | `GFORM_STATS_ADMIN_FRONTEND` |
 | `auth` | 8500 | `AUTH` |
 | `internal-auth` | 8470 | `INTERNAL_AUTH` |
-| `stride-auth` | — | `STRIDE_AUTH` |
+| `stride-auth` | 9042 | `STRIDE_AUTH` |
 | `stride-auth-frontend` | 9041 | `STRIDE_AUTH_FRONTEND` |
 | `stride-idp-stub` | 9043 | `STRIDE_IDP_STUB` |
 
