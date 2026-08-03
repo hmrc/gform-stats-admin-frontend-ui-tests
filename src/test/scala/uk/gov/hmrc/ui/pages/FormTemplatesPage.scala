@@ -38,7 +38,7 @@ object FormTemplatesPage extends BasePage {
   }
 
   def pageHeading: String =
-    getText(By.cssSelector("h1.govuk-heading-xl"))
+    textWhenVisible(By.cssSelector("h1.govuk-heading-xl"))
 
   def templateIds: List[String] =
     waitForRows("#form-templates-table .form-template-row td:first-child a")
@@ -47,8 +47,10 @@ object FormTemplatesPage extends BasePage {
     waitForRows("#form-templates-table .form-template-row td:nth-child(2)")
 
   def filterInputIsDisplayed: Boolean =
-    Driver.instance.findElement(By.id("filter-input")).isDisplayed
+    WebDriverWait(Driver.instance, Duration.ofSeconds(waitTimeoutSeconds))
+      .until(ExpectedConditions.visibilityOfElementLocated(By.id("filter-input")))
+      .isDisplayed
 
   def clickTemplate(formTemplateId: String): Unit =
-    click(By.linkText(formTemplateId))
+    clickWhenClickable(By.linkText(formTemplateId))
 }

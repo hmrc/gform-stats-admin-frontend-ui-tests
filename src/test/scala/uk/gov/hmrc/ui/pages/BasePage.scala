@@ -16,6 +16,23 @@
 
 package uk.gov.hmrc.ui.pages
 
+import java.time.Duration
+import org.openqa.selenium.By
+import org.openqa.selenium.support.ui.{ExpectedConditions, WebDriverWait}
 import uk.gov.hmrc.selenium.component.PageObject
+import uk.gov.hmrc.selenium.webdriver.Driver
 
-trait BasePage extends PageObject {}
+trait BasePage extends PageObject {
+
+  private val waitTimeoutSeconds = 15
+
+  protected def textWhenVisible(locator: By): String = {
+    val wait = WebDriverWait(Driver.instance, Duration.ofSeconds(waitTimeoutSeconds))
+    wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText.trim
+  }
+
+  protected def clickWhenClickable(locator: By): Unit = {
+    val wait = WebDriverWait(Driver.instance, Duration.ofSeconds(waitTimeoutSeconds))
+    wait.until(ExpectedConditions.elementToBeClickable(locator)).click()
+  }
+}
