@@ -21,5 +21,5 @@ import org.openqa.selenium.By
 object UnauthorisedPage extends BasePage {
 
   def pageHeading: String =
-    getText(By.cssSelector("h1.govuk-heading-xl"))
+    textWhenVisible(By.cssSelector("h1.govuk-heading-xl"))
 }

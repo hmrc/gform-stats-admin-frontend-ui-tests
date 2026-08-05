@@ -21,11 +21,11 @@ import org.openqa.selenium.By
 object AuthChoicePage extends BasePage {
 
   def pageHeading: String =
-    getText(By.cssSelector("h1.govuk-heading-xl"))
+    textWhenVisible(By.cssSelector("h1.govuk-heading-xl"))
 
   def clickStride(): Unit =
-    click(By.id("stride-sign-in-btn"))
+    clickWhenClickable(By.id("stride-sign-in-btn"))
 
   def clickInternalAuth(): Unit =
-    click(By.id("internal-auth-sign-in-btn"))
+    clickWhenClickable(By.id("internal-auth-sign-in-btn"))
 }

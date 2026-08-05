@@ -22,7 +22,7 @@ import uk.gov.hmrc.ui.utils.Configuration
 object StrideStubPage extends BasePage {
 
   def pageHeading: String =
-    getText(By.cssSelector("h1.govuk-heading-l"))
+    textWhenVisible(By.cssSelector("h1.govuk-heading-l"))
 
   def signIn(
     givenName: String = "Test",
@@ -46,10 +46,11 @@ object StrideStubPage extends BasePage {
     pid: String = "test-pid",
     role: String = "gform-stats-user"
   ): Unit = {
+    textWhenVisible(By.cssSelector("h1.govuk-heading-l"))
     sendKeys(By.id("usersGivenName"), givenName)
     sendKeys(By.id("usersSurname"), surname)
     sendKeys(By.id("pid"), pid)
     sendKeys(By.id("roles"), role)
-    click(By.id("continue-button"))
+    clickWhenClickable(By.id("continue-button"))
   }
 }

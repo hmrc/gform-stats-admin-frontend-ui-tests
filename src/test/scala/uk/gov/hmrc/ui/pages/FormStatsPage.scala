@@ -23,7 +23,7 @@ import scala.jdk.CollectionConverters.*
 object FormStatsPage extends BasePage {
 
   def pageHeading: String =
-    getText(By.cssSelector("h1.govuk-heading-xl"))
+    textWhenVisible(By.cssSelector("h1.govuk-heading-xl"))
 
   def templateIdText: String =
     getText(By.cssSelector("p.govuk-body.govuk-\\!-font-weight-bold"))
